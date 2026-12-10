@@ -1,0 +1,15 @@
+{
+  "name": "電験三種トレーナー",
+  "short_name": "電験3トレーナー",
+  "description": "系統別・難易度別に出題し、間隔反復で復習できる電験三種学習アプリ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1b24",
+  "theme_color": "#0f3b5c",
+  "lang": "ja",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>電験三種トレーナー</title>
+<meta name="theme-color" content="#0f3b5c" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="app-header">
+  <h1>電験三種トレーナー</h1>
+  <nav class="subject-tabs" id="subjectTabs" role="tablist" aria-label="科目選択"></nav>
+</header>
+
+<main class="app-main">
+  <section class="controls">
+    <label class="field-select-label">
+      系統
+      <select id="fieldSelect" aria-label="系統選択"></select>
+    </label>
+    <div class="level-badge" id="levelBadge">Lv.–</div>
+    <div class="due-badge" id="dueBadge">復習待ち: –</div>
+  </section>
+
+  <section class="question-card" id="questionCard" aria-live="polite">
+    <p class="question-meta" id="questionMeta"></p>
+    <p class="question-text" id="questionText">科目と系統を選んでください。</p>
+    <div class="choices" id="choices"></div>
+    <div class="explanation" id="explanation" hidden>
+      <p class="result-label" id="resultLabel"></p>
+      <p id="explanationText"></p>
+      <p class="source-note" id="sourceNote"></p>
+      <button id="nextButton" type="button">次の問題</button>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <h2>この分野の状況</h2>
+    <dl>
+      <dt>今回のセッション</dt>
+      <dd id="statSession">0問 / 正解0 (0%)</dd>
+      <dt>直近10問の正答率</dt>
+      <dd id="statRecent">データなし</dd>
+    </dl>
+  </section>
+
+  <section class="data-tools">
+    <button id="exportButton" type="button">進捗をバックアップ(JSON)</button>
+    <label class="import-label">
+      進捗を復元(JSON)
+      <input type="file" id="importInput" accept="application/json" />
+    </label>
+    <button id="resetButton" type="button" class="danger">この端末の進捗をリセット</button>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>問題はすべて過去問の出題テーマ・形式を参考にしたオリジナル問題です（過去問の転載ではありません）。</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

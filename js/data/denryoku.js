@@ -1,0 +1,460 @@
+// 電力 - オリジナル問題（過去問の頻出テーマ・形式を参考に自作。実際の過去問の転載ではない）
+export const SUBJECT_ID = "denryoku";
+export const SUBJECT_LABEL = "電力";
+export const FIELDS = ["水力発電", "送電", "変電", "配電"];
+
+export const denryoku = [
+  // --- 水力発電 ---
+  {
+    id: "denryoku-001",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 1,
+    question:
+      "流量20m³/s、有効落差50m、総合効率0.85の水力発電所の発電機出力は約何kWか（重力加速度9.8m/s²とする）。",
+    choices: ["4165kW", "8330kW", "9800kW", "16660kW", "83300kW"],
+    answer: 1,
+    explanation: "P=9.8QHη=9.8×20×50×0.85=8330kW。",
+    sourceNote: "頻出テーマ：水力発電の出力計算",
+    verify: { compute: () => 9.8 * 20 * 50 * 0.85 },
+  },
+  {
+    id: "denryoku-005",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 1,
+    question: "流量15m³/s、有効落差40m、総合効率0.80の水力発電所の発電機出力は約何kWか。",
+    choices: ["2352kW", "3600kW", "4704kW", "6000kW", "9408kW"],
+    answer: 2,
+    explanation: "P=9.8QHη=9.8×15×40×0.80=4704kW。",
+    sourceNote: "頻出テーマ：水力発電の出力計算",
+    verify: { compute: () => 9.8 * 15 * 40 * 0.8 },
+  },
+  {
+    id: "denryoku-006",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 1,
+    question: "水車効率0.90、発電機効率0.95のとき、水力発電所の総合効率は約何%か。",
+    choices: ["80.0%", "85.5%", "90.0%", "92.5%", "95.0%"],
+    answer: 1,
+    explanation: "総合効率=水車効率×発電機効率=0.90×0.95=0.855=85.5%。",
+    sourceNote: "頻出テーマ：総合効率の計算",
+    verify: { compute: () => 0.9 * 0.95 * 100 },
+  },
+  {
+    id: "denryoku-007",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 2,
+    question:
+      "揚水発電所で流量10m³/s、揚程100m、ポンプ効率0.85のときに必要な揚水動力は約いくらか。",
+    choices: ["8330kW", "9800kW", "10270kW", "11530kW", "13000kW"],
+    answer: 3,
+    explanation: "揚水動力P=9.8QH/η=9.8×10×100/0.85≒11530kW。",
+    sourceNote: "頻出テーマ：揚水発電所の揚水動力",
+    verify: { compute: () => (9.8 * 10 * 100) / 0.85, tolerance: 0.01 },
+  },
+  {
+    id: "denryoku-008",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 2,
+    question: "総落差100m、損失落差5mの水力発電所の有効落差はいくらか。",
+    choices: ["85m", "90m", "95m", "100m", "105m"],
+    answer: 2,
+    explanation: "有効落差=総落差-損失落差=100-5=95m。",
+    sourceNote: "頻出テーマ：有効落差の計算",
+    verify: { compute: () => 100 - 5 },
+  },
+  {
+    id: "denryoku-009",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 2,
+    question: "有効落差を一定として流量を2倍にすると、理論出力は元の何倍になるか。",
+    choices: ["1.0倍", "1.4倍", "2.0倍", "2.8倍", "4.0倍"],
+    answer: 2,
+    explanation: "P=9.8QHηで、H,ηが一定ならPはQに比例するため、流量2倍で出力も2.0倍。",
+    sourceNote: "頻出テーマ：水力発電出力の比例関係",
+  },
+  {
+    id: "denryoku-010",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 3,
+    question:
+      "流量を0.8倍、有効落差を1.25倍にしたとき（効率一定）、理論出力は元の何倍になるか。",
+    choices: ["0.64倍", "0.8倍", "1.0倍", "1.25倍", "1.56倍"],
+    answer: 2,
+    explanation: "P∝QHなので、0.8×1.25=1.0倍（出力は変化しない）。",
+    sourceNote: "頻出テーマ：出力の比例計算（複合変化）",
+    verify: { compute: () => 0.8 * 1.25 },
+  },
+  {
+    id: "denryoku-011",
+    subject: "denryoku",
+    field: "水力発電",
+    level: 3,
+    question:
+      "流量を1.2倍、有効落差を1.5倍にしたとき（効率一定）、理論出力は元の何倍になるか。",
+    choices: ["1.2倍", "1.5倍", "1.7倍", "1.8倍", "2.0倍"],
+    answer: 3,
+    explanation: "P∝QHなので、1.2×1.5=1.8倍。",
+    sourceNote: "頻出テーマ：出力の比例計算（複合変化）",
+    verify: { compute: () => 1.2 * 1.5 },
+  },
+
+  // --- 送電 ---
+  {
+    id: "denryoku-002",
+    subject: "denryoku",
+    field: "送電",
+    level: 2,
+    question:
+      "三相3線式配電線で線電流30A、力率0.8（遅れ）、1線あたり抵抗0.5Ω、リアクタンス0.3Ωのとき、電圧降下は約何Vか。",
+    choices: ["15V", "21V", "26V", "30V", "36V"],
+    answer: 3,
+    explanation: "ΔV=√3×I×(R cosθ+X sinθ)=√3×30×(0.5×0.8+0.3×0.6)≒30.1V。",
+    sourceNote: "頻出テーマ：三相配電線の電圧降下",
+    verify: {
+      compute: () => Math.sqrt(3) * 30 * (0.5 * 0.8 + 0.3 * 0.6),
+      tolerance: 0.02,
+    },
+  },
+  {
+    id: "denryoku-012",
+    subject: "denryoku",
+    field: "送電",
+    level: 1,
+    question: "単相2線式送電線で、電流20A、往復抵抗0.6Ωのとき、電圧降下はいくらか。",
+    choices: ["6V", "9V", "12V", "15V", "18V"],
+    answer: 2,
+    explanation: "ΔV=I×R(往復)=20×0.6=12V。",
+    sourceNote: "頻出テーマ：単相2線式の電圧降下",
+    verify: { compute: () => 20 * 0.6 },
+  },
+  {
+    id: "denryoku-013",
+    subject: "denryoku",
+    field: "送電",
+    level: 1,
+    question:
+      "単相2線式送電線で、電流30A、1線あたり抵抗0.3Ωのとき、送電線路全体（往復）の電力損失はいくらか。",
+    choices: ["270W", "360W", "450W", "540W", "810W"],
+    answer: 3,
+    explanation: "往復分の損失 P=2×I²×r=2×30²×0.3=540W。",
+    sourceNote: "頻出テーマ：送電線の電力損失",
+    verify: { compute: () => 2 * 30 ** 2 * 0.3 },
+  },
+  {
+    id: "denryoku-014",
+    subject: "denryoku",
+    field: "送電",
+    level: 2,
+    question:
+      "三相3線式送電線で線電流20A、1線あたり抵抗0.4Ωのとき、送電線路（3線分）の電力損失はいくらか。",
+    choices: ["160W", "240W", "320W", "480W", "640W"],
+    answer: 3,
+    explanation: "三相分の損失 P=3×I²×R=3×20²×0.4=480W。",
+    sourceNote: "頻出テーマ：三相送電線の電力損失",
+    verify: { compute: () => 3 * 20 ** 2 * 0.4 },
+  },
+  {
+    id: "denryoku-015",
+    subject: "denryoku",
+    field: "送電",
+    level: 2,
+    question:
+      "送る電力と力率を一定として送電電圧を2倍にすると、線電流は元の何倍になるか。",
+    choices: ["0.25倍", "0.5倍", "1倍", "2倍", "4倍"],
+    answer: 1,
+    explanation: "P=√3VIcosθが一定のとき、Vを2倍にするとIは1/(2)=0.5倍になる。",
+    sourceNote: "頻出テーマ：送電電圧と線電流の関係",
+  },
+  {
+    id: "denryoku-016",
+    subject: "denryoku",
+    field: "送電",
+    level: 2,
+    question:
+      "送る電力と力率を一定として送電電圧を2倍にしたとき、送電線の電力損失（∝I²）は元の何倍になるか。",
+    choices: ["0.125倍", "0.25倍", "0.5倍", "1倍", "2倍"],
+    answer: 1,
+    explanation: "電流が0.5倍になると、損失は電流の2乗に比例するため0.5²=0.25倍。",
+    sourceNote: "頻出テーマ：送電電圧と電力損失の関係",
+    verify: { compute: () => 0.5 ** 2 },
+  },
+  {
+    id: "denryoku-017",
+    subject: "denryoku",
+    field: "送電",
+    level: 3,
+    question:
+      "三相3線式、送電距離10km、送電電力1000kW、送電電圧22000V、力率0.9、1線1kmあたり抵抗0.3Ωの送電線の電力損失は約いくらか。",
+    choices: ["5.74kW", "6.89kW", "7.65kW", "8.42kW", "9.18kW"],
+    answer: 2,
+    explanation:
+      "I=P/(√3VcosΘ)=1,000,000/(√3×22000×0.9)≒29.16A。線路抵抗R=0.3×10=3Ω。損失=3I²R=3×29.16²×3≒7.65kW。",
+    sourceNote: "頻出テーマ：送電線路の電力損失（総合計算）",
+    verify: {
+      compute: () => {
+        const I = 1_000_000 / (Math.sqrt(3) * 22000 * 0.9);
+        const R = 0.3 * 10;
+        return (3 * I ** 2 * R) / 1000;
+      },
+      tolerance: 0.02,
+    },
+  },
+  {
+    id: "denryoku-018",
+    subject: "denryoku",
+    field: "送電",
+    level: 3,
+    question:
+      "三相3線式、送電距離10km、送電電力1000kW、送電電圧22000V、力率0.9、1線1kmあたり抵抗0.3Ω・リアクタンス0.35Ωの送電線における電圧降下は約いくらか。",
+    choices: ["160V", "187V", "213V", "240V", "267V"],
+    answer: 2,
+    explanation:
+      "I≒29.16A、R=3Ω、X=3.5Ω、sinθ=√(1-0.9²)≒0.436。ΔV=√3×I×(RcosΘ+XsinΘ)≒√3×29.16×(2.7+1.526)≒213V。",
+    sourceNote: "頻出テーマ：送電線路の電圧降下（総合計算）",
+    verify: {
+      compute: () => {
+        const I = 1_000_000 / (Math.sqrt(3) * 22000 * 0.9);
+        const R = 0.3 * 10;
+        const X = 0.35 * 10;
+        const sinTheta = Math.sqrt(1 - 0.9 ** 2);
+        return Math.sqrt(3) * I * (R * 0.9 + X * sinTheta);
+      },
+      tolerance: 0.02,
+    },
+  },
+
+  // --- 変電 ---
+  {
+    id: "denryoku-003",
+    subject: "denryoku",
+    field: "変電",
+    level: 2,
+    question: "出力10kW、鉄損200W、銅損300Wの変圧器の効率は約何%か。",
+    choices: ["90.0%", "93.5%", "95.2%", "96.5%", "98.0%"],
+    answer: 2,
+    explanation: "η=出力/(出力+鉄損+銅損)=10000/(10000+200+300)≒0.9524=95.2%。",
+    sourceNote: "頻出テーマ：変圧器の効率計算",
+    verify: { compute: () => (10000 / (10000 + 200 + 300)) * 100, tolerance: 0.01 },
+  },
+  {
+    id: "denryoku-019",
+    subject: "denryoku",
+    field: "変電",
+    level: 1,
+    question: "鉄損500W、全負荷銅損800Wの変圧器が出力10kWのときの全負荷効率は約何%か。",
+    choices: ["85.5%", "88.5%", "90.1%", "92.0%", "93.5%"],
+    answer: 1,
+    explanation: "η=出力/(出力+鉄損+銅損)=10000/(10000+500+800)=10000/11300≒0.885=88.5%。",
+    sourceNote: "頻出テーマ：変圧器の全負荷効率",
+    verify: { compute: () => (10000 / (10000 + 500 + 800)) * 100, tolerance: 0.01 },
+  },
+  {
+    id: "denryoku-020",
+    subject: "denryoku",
+    field: "変電",
+    level: 1,
+    question: "変圧器の鉄損（無負荷損）は、主に何によって決まるか。",
+    choices: ["負荷電流", "印加電圧と周波数", "力率", "負荷の種類", "絶縁抵抗"],
+    answer: 1,
+    explanation: "鉄損は励磁電流によるヒステリシス損・うず電流損が主体で、印加電圧と周波数でほぼ決まり、負荷電流にはほとんど依存しない。",
+    sourceNote: "頻出テーマ：変圧器の損失の性質",
+  },
+  {
+    id: "denryoku-021",
+    subject: "denryoku",
+    field: "変電",
+    level: 2,
+    question: "全負荷銅損800Wの変圧器が1/2負荷で運転しているときの銅損はいくらか。",
+    choices: ["100W", "200W", "400W", "566W", "800W"],
+    answer: 1,
+    explanation: "銅損は負荷電流の2乗に比例するため、(1/2)²×800=200W。",
+    sourceNote: "頻出テーマ：負荷率と銅損の関係",
+    verify: { compute: () => (1 / 2) ** 2 * 800 },
+  },
+  {
+    id: "denryoku-022",
+    subject: "denryoku",
+    field: "変電",
+    level: 2,
+    question: "変圧器の効率が最大となるのはどのような条件のときか。",
+    choices: [
+      "鉄損が銅損より大きいとき",
+      "鉄損と銅損が等しいとき",
+      "銅損が鉄損より大きいとき",
+      "力率が1のときのみ",
+      "負荷が定格の50%のとき",
+    ],
+    answer: 1,
+    explanation: "損失一定の出力に対する効率は、鉄損（負荷に無関係）と銅損（負荷の2乗に比例）が等しいときに最大となる。",
+    sourceNote: "頻出テーマ：変圧器の最大効率条件",
+  },
+  {
+    id: "denryoku-023",
+    subject: "denryoku",
+    field: "変電",
+    level: 2,
+    question: "変圧器を並行運転するための条件として、適切でないものはどれか。",
+    choices: [
+      "極性が一致していること",
+      "変圧比（定格電圧）が等しいこと",
+      "相回転（位相）が一致していること",
+      "容量が必ず同一であること",
+      "インピーダンス電圧（%Z）がほぼ等しいこと",
+    ],
+    answer: 3,
+    explanation:
+      "並行運転には極性・変圧比・位相・%Zの一致が必要だが、容量は必ずしも同一でなくてよい（負荷分担に影響する）。",
+    sourceNote: "頻出テーマ：変圧器の並行運転条件",
+  },
+  {
+    id: "denryoku-024",
+    subject: "denryoku",
+    field: "変電",
+    level: 3,
+    question: "定格容量500kVA、パーセントインピーダンス4%の変圧器の短絡電流は定格電流の何倍か。",
+    choices: ["4倍", "10倍", "25倍", "40倍", "100倍"],
+    answer: 2,
+    explanation: "短絡電流倍数=100/%Z=100/4=25倍。",
+    sourceNote: "頻出テーマ：パーセントインピーダンスと短絡電流",
+    verify: { compute: () => 100 / 4 },
+  },
+  {
+    id: "denryoku-025",
+    subject: "denryoku",
+    field: "変電",
+    level: 3,
+    question: "定格容量500kVA、定格電圧（線間）6600Vの三相変圧器の定格電流は約いくらか。",
+    choices: ["33.3A", "43.7A", "50.0A", "75.8A", "87.4A"],
+    answer: 1,
+    explanation: "I=S/(√3V)=500000/(√3×6600)≒43.7A。",
+    sourceNote: "頻出テーマ：三相変圧器の定格電流",
+    verify: { compute: () => 500000 / (Math.sqrt(3) * 6600), tolerance: 0.01 },
+  },
+
+  // --- 配電 ---
+  {
+    id: "denryoku-004",
+    subject: "denryoku",
+    field: "配電",
+    level: 1,
+    question:
+      "単相2線式配電線で、負荷電流20A、往復抵抗0.4Ω、力率1のとき、電圧降下はいくらか。",
+    choices: ["4V", "8V", "12V", "16V", "20V"],
+    answer: 1,
+    explanation: "ΔV=I×R(往復)=20×0.4=8V。",
+    sourceNote: "頻出テーマ：単相2線式の電圧降下",
+    verify: { compute: () => 20 * 0.4 },
+  },
+  {
+    id: "denryoku-026",
+    subject: "denryoku",
+    field: "配電",
+    level: 1,
+    question:
+      "単相3線式配電線で、両外線の負荷電流が完全に等しいとき、中性線に流れる電流は理論上いくらか。",
+    choices: ["0A", "外線電流と同じ", "外線電流の2倍", "外線電流の半分", "外線電流の√2倍"],
+    answer: 0,
+    explanation: "両外線の負荷電流が等しい（平衡負荷）とき、中性線には理論上電流が流れない（0A）。",
+    sourceNote: "頻出テーマ：単相3線式の中性線電流",
+  },
+  {
+    id: "denryoku-027",
+    subject: "denryoku",
+    field: "配電",
+    level: 1,
+    question: "単相2線式配電線で、電流15A、往復抵抗0.5Ωのときの電圧降下はいくらか。",
+    choices: ["3.75V", "5V", "6V", "7.5V", "10V"],
+    answer: 3,
+    explanation: "ΔV=I×R=15×0.5=7.5V。",
+    sourceNote: "頻出テーマ：単相2線式の電圧降下",
+    verify: { compute: () => 15 * 0.5 },
+  },
+  {
+    id: "denryoku-028",
+    subject: "denryoku",
+    field: "配電",
+    level: 2,
+    question:
+      "三相3線式配電線で線電流25A、力率0.9、1線あたり抵抗0.25Ω、リアクタンス0.2Ωのとき、電圧降下は約いくらか。",
+    choices: ["9.8V", "11.3V", "13.5V", "15.2V", "17.6V"],
+    answer: 2,
+    explanation:
+      "sinθ=√(1-0.9²)≒0.436。ΔV=√3×I×(RcosΘ+XsinΘ)=√3×25×(0.25×0.9+0.2×0.436)≒13.5V。",
+    sourceNote: "頻出テーマ：三相配電線の電圧降下",
+    verify: {
+      compute: () => {
+        const sinTheta = Math.sqrt(1 - 0.9 ** 2);
+        return Math.sqrt(3) * 25 * (0.25 * 0.9 + 0.2 * sinTheta);
+      },
+      tolerance: 0.02,
+    },
+  },
+  {
+    id: "denryoku-029",
+    subject: "denryoku",
+    field: "配電",
+    level: 2,
+    question: "三相3線式配電線で線電流25A、1線あたり抵抗0.25Ωのとき、配電線（3線分）の電力損失はいくらか。",
+    choices: ["156W", "234W", "312W", "468.75W", "625W"],
+    answer: 3,
+    explanation: "P=3×I²×R=3×25²×0.25=468.75W。",
+    sourceNote: "頻出テーマ：三相配電線の電力損失",
+    verify: { compute: () => 3 * 25 ** 2 * 0.25 },
+  },
+  {
+    id: "denryoku-030",
+    subject: "denryoku",
+    field: "配電",
+    level: 2,
+    question: "単相3線式配電方式で、中性線電流（不平衡電流）を軽減するために設置する機器を何というか。",
+    choices: ["避雷器", "バランサ", "直列リアクトル", "進相コンデンサ", "サイリスタ"],
+    answer: 1,
+    explanation: "バランサ（balancer）は単相3線式の負荷不平衡を軽減し、中性線電流を抑える機器である。",
+    sourceNote: "頻出テーマ：単相3線式のバランサ",
+  },
+  {
+    id: "denryoku-031",
+    subject: "denryoku",
+    field: "配電",
+    level: 3,
+    question: "有効電力200kW、力率0.75（遅れ）を0.95に改善するために必要な進相コンデンサ容量は約いくらか。",
+    choices: ["55kvar", "83kvar", "111kvar", "138kvar", "166kvar"],
+    answer: 2,
+    explanation:
+      "tanθ1=√(1-0.75²)/0.75≒0.882、tanθ2=√(1-0.95²)/0.95≒0.329。Qc=P(tanθ1-tanθ2)=200×(0.882-0.329)≒111kvar。",
+    sourceNote: "頻出テーマ：配電系統の力率改善",
+    verify: {
+      compute: () => {
+        const tan1 = Math.sqrt(1 - 0.75 ** 2) / 0.75;
+        const tan2 = Math.sqrt(1 - 0.95 ** 2) / 0.95;
+        return 200 * (tan1 - tan2);
+      },
+      tolerance: 0.02,
+    },
+  },
+  {
+    id: "denryoku-032",
+    subject: "denryoku",
+    field: "配電",
+    level: 3,
+    question: "放射状配電方式と比較した環状（ループ）配電方式の特徴として正しいものはどれか。",
+    choices: [
+      "放射状方式より電圧降下や電力損失が大きくなる",
+      "事故時に両方向から供給できるため停電範囲を縮小しやすい",
+      "変圧器容量の面で有利な点は全くない",
+      "電圧降下は負荷の大小に関係なく一定である",
+      "一般に建設費は放射状方式より安い",
+    ],
+    answer: 1,
+    explanation:
+      "環状配電は2方向から電力を供給できるため、事故区間を切り離しても停電範囲を小さくでき、電圧降下・損失も放射状方式より小さくなる。建設費は放射状方式より高い。",
+    sourceNote: "頻出テーマ：配電方式（放射状・環状）の比較",
+  },
+];
