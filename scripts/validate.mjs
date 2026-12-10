@@ -4,6 +4,7 @@ import { riron } from "../js/data/riron.js";
 import { denryoku } from "../js/data/denryoku.js";
 import { kikai } from "../js/data/kikai.js";
 import { houki } from "../js/data/houki.js";
+import { KAKOMON } from "../js/data/kakomon.js";
 
 const SUBJECT_FILES = { riron, denryoku, kikai, houki };
 const VALID_SUBJECTS = new Set(Object.keys(SUBJECT_FILES));
@@ -74,7 +75,70 @@ for (const [subjectKey, list] of Object.entries(SUBJECT_FILES)) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// 過去問データ（kakomon.js）の検査
+// ---------------------------------------------------------------------------
+let kakomonQuestionCount = 0;
+let kakomonPartCount = 0;
+let kakomonVerifyCount = 0;
+const kakomonIds = new Set();
+
+for (const [sittingId, subjects] of Object.entries(KAKOMON)) {
+  for (const [subjectId, data] of Object.entries(subjects)) {
+    for (const q of data.questions) {
+      kakomonQuestionCount++;
+      if (!q.id || kakomonIds.has(q.id)) fail(q, `kakomon id が無いか重複している: ${q.id}`);
+      kakomonIds.add(q.id);
+      if (q.subject !== subjectId) fail(q, `kakomon subject 不一致 (期待 ${subjectId}, 実際 ${q.subject})`);
+      if (!Array.isArray(q.parts) || q.parts.length === 0) fail(q, "kakomon parts が無い");
+      if (!q.citation || typeof q.citation !== "string") fail(q, "kakomon citation が無い");
+
+      for (const part of q.parts ?? []) {
+        kakomonPartCount++;
+        if (!Array.isArray(part.choices) || part.choices.length !== 5) {
+          fail(q, `kakomon choices は5択である必要がある (問${q.no})`);
+        }
+        if (!Number.isInteger(part.answer) || part.answer < 0 || part.answer > 4) {
+          fail(q, `kakomon answer が0-4の整数ではない (問${q.no}): ${part.answer}`);
+        }
+        if (!part.explanation || typeof part.explanation !== "string") {
+          fail(q, `kakomon explanation が無い (問${q.no})`);
+        }
+        if (part.verify && typeof part.verify.compute === "function") {
+          kakomonVerifyCount++;
+          const computed = part.verify.compute();
+          const expectedText = part.choices?.[part.answer];
+          const expectedNum =
+            typeof part.verify.expected === "number" ? part.verify.expected : firstNumber(expectedText);
+          const tolerance = part.verify.tolerance ?? 0.01;
+          if (Number.isNaN(computed) || Number.isNaN(expectedNum)) {
+            fail(q, `kakomon verify.compute の結果が読み取れない (問${q.no})`);
+            continue;
+          }
+          const allowed = tolerance * Math.max(1, Math.abs(expectedNum));
+          if (Math.abs(computed - expectedNum) > allowed) {
+            fail(
+              q,
+              `kakomon 計算結果が選択肢と不一致 (問${q.no}): compute()=${computed}, answer="${expectedText}"`
+            );
+          }
+        }
+      }
+    }
+    if (data.selectGroup) {
+      for (const id of data.selectGroup.ids) {
+        if (!kakomonIds.has(id) && !data.questions.some((q) => q.id === id)) {
+          fail({ id }, `selectGroup が参照するid が存在しない: ${id} (${sittingId}/${subjectId})`);
+        }
+      }
+    }
+  }
+}
+
 console.log(`検査件数: ${seenIds.size}問 / 計算検証: ${calcCheckedCount}問`);
+console.log(
+  `過去問検査件数: ${kakomonQuestionCount}問(${kakomonPartCount}設問) / 過去問計算検証: ${kakomonVerifyCount}設問`
+);
 if (errorCount > 0) {
   console.error(`✗ ${errorCount} 件のエラー`);
   process.exit(1);

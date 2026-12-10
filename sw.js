@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const CACHE_NAME = `denken3-trainer-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   "./js/data/denryoku.js",
   "./js/data/kikai.js",
   "./js/data/houki.js",
+  "./js/data/kakomon.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
 ];

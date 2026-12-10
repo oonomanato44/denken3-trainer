@@ -13,53 +13,65 @@
 <body>
 <header class="app-header">
   <h1>電験三種トレーナー</h1>
+  <nav class="mode-tabs" id="modeTabs" role="tablist" aria-label="モード選択"></nav>
   <nav class="subject-tabs" id="subjectTabs" role="tablist" aria-label="科目選択"></nav>
 </header>
 
 <main class="app-main">
-  <section class="controls">
-    <label class="field-select-label">
-      系統
-      <select id="fieldSelect" aria-label="系統選択"></select>
-    </label>
-    <div class="level-badge" id="levelBadge">Lv.–</div>
-    <div class="due-badge" id="dueBadge">復習待ち: –</div>
+  <section class="practice-mode" id="practiceMode">
+    <section class="controls">
+      <label class="field-select-label">
+        系統
+        <select id="fieldSelect" aria-label="系統選択"></select>
+      </label>
+      <div class="level-badge" id="levelBadge">Lv.–</div>
+      <div class="due-badge" id="dueBadge">復習待ち: –</div>
+    </section>
+
+    <section class="question-card" id="questionCard" aria-live="polite">
+      <p class="question-meta" id="questionMeta"></p>
+      <p class="question-text" id="questionText">科目と系統を選んでください。</p>
+      <div class="choices" id="choices"></div>
+      <div class="explanation" id="explanation" hidden>
+        <p class="result-label" id="resultLabel"></p>
+        <p id="explanationText"></p>
+        <p class="source-note" id="sourceNote"></p>
+        <button id="nextButton" type="button">次の問題</button>
+      </div>
+    </section>
+
+    <section class="stats" id="stats">
+      <h2>この分野の状況</h2>
+      <dl>
+        <dt>今回のセッション</dt>
+        <dd id="statSession">0問 / 正解0 (0%)</dd>
+        <dt>直近10問の正答率</dt>
+        <dd id="statRecent">データなし</dd>
+      </dl>
+    </section>
+
+    <section class="data-tools">
+      <button id="exportButton" type="button">進捗をバックアップ(JSON)</button>
+      <label class="import-label">
+        進捗を復元(JSON)
+        <input type="file" id="importInput" accept="application/json" />
+      </label>
+      <button id="resetButton" type="button" class="danger">この端末の進捗をリセット</button>
+    </section>
   </section>
 
-  <section class="question-card" id="questionCard" aria-live="polite">
-    <p class="question-meta" id="questionMeta"></p>
-    <p class="question-text" id="questionText">科目と系統を選んでください。</p>
-    <div class="choices" id="choices"></div>
-    <div class="explanation" id="explanation" hidden>
-      <p class="result-label" id="resultLabel"></p>
-      <p id="explanationText"></p>
-      <p class="source-note" id="sourceNote"></p>
-      <button id="nextButton" type="button">次の問題</button>
-    </div>
+  <section class="kakomon-mode" id="kakomonMode" hidden>
+    <div id="kakomonPicker"></div>
+    <div id="kakomonPlay"></div>
   </section>
 
-  <section class="stats" id="stats">
-    <h2>この分野の状況</h2>
-    <dl>
-      <dt>今回のセッション</dt>
-      <dd id="statSession">0問 / 正解0 (0%)</dd>
-      <dt>直近10問の正答率</dt>
-      <dd id="statRecent">データなし</dd>
-    </dl>
-  </section>
-
-  <section class="data-tools">
-    <button id="exportButton" type="button">進捗をバックアップ(JSON)</button>
-    <label class="import-label">
-      進捗を復元(JSON)
-      <input type="file" id="importInput" accept="application/json" />
-    </label>
-    <button id="resetButton" type="button" class="danger">この端末の進捗をリセット</button>
+  <section class="stats-mode" id="statsMode" hidden>
+    <div id="statsDashboard"></div>
   </section>
 </main>
 
 <footer class="app-footer">
-  <p>問題はすべて過去問の出題テーマ・形式を参考にしたオリジナル問題です（過去問の転載ではありません）。</p>
+  <p>「演習」の問題は過去問の出題テーマ・形式を参考にしたオリジナル問題です（過去問の転載ではありません）。「過去問」モードの問題は一般財団法人電気技術者試験センターが公表した本番の過去問題を、同センターの利用条件に基づき出典を明記して掲載しています。解説は当サイト独自の作成です。</p>
 </footer>
 
 <script type="module" src="js/app.js"></script>
