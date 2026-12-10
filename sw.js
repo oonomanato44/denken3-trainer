@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v7";
 const CACHE_NAME = `denken3-trainer-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [

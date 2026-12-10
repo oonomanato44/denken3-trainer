@@ -428,6 +428,7 @@ function renderKakomonPicker() {
         input.checked = k.selectChoice === qid;
         input.addEventListener("change", () => {
           k.selectChoice = qid;
+          renderKakomonPicker();
         });
         label.appendChild(input);
         label.append(` 問${q.no}を解答する`);
